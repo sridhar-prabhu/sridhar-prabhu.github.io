@@ -13,7 +13,6 @@ layout: post
 section: research
 title: "Title of my post"
 figure: /media/waves.gif
-alt: "Describe the figure for readers who cannot see it"
 authors: "Sridhar Prabhu and collaborators"
 venue: "Journal or conference"
 summary: "One or two sentences about the result."
@@ -33,7 +32,7 @@ Use **bold text**, [a link](https://example.org) or another figure.
 ![Describe the figure](/media/waves.gif)
 ```
 
-- Delete any optional lines you don't need, including authors, venue, or the figure and alt pair for a text-only blog.
+- Delete any optional lines you don't need, including authors, venue, or the figure line for a text-only blog.
 - The date next to the title comes from the filename. Authors go under the title. The summary appears on the homepage and full post. Write the expanded text below the second `---` and remove the sample paragraphs and image.
 - Each resource uses two lines. Repeat the label and URL pair for arXiv, Twitter, data, or any other links. Keep indentation. Delete the whole resources block for no links.
 - Clicking the row opens the full post. To bypass it, add `destination: "https://example.org/paper"` above the closing dashes.

@@ -12,7 +12,7 @@ layout: default
   {% assign entries = site.posts | where: "section", section %}
   {% for post in entries %}
     <article class="entry">
-      {% if post.figure %}<img src="{{ post.figure | escape }}" alt="{{ post.alt | escape }}">{% endif %}
+      {% if post.figure %}<img src="{{ post.figure | escape }}" alt="{{ post.title | escape }}">{% endif %}
       <div>
         {% include post-info.html item=post preview=true %}
       </div>

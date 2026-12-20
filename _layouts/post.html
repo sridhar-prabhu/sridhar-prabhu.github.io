@@ -4,6 +4,6 @@ layout: default
 <article class="story">
   <p><a href="/#{{ page.section }}">← {{ page.section | capitalize }}</a></p>
   {% include post-info.html item=page %}
-  {% if page.figure %}<img src="{{ page.figure | escape }}" alt="{{ page.alt | escape }}">{% endif %}
+  {% if page.figure %}<img src="{{ page.figure | escape }}" alt="{{ page.title | escape }}">{% endif %}
   {{ content }}
 </article>
