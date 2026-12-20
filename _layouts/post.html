@@ -1,9 +1,11 @@
 ---
 layout: default
 ---
-<article class="story">
-  <p><a href="/#{{ page.section }}">← {{ page.section | capitalize }}</a></p>
-  {% include post-info.html item=page %}
-  {% if page.figure %}<img src="{{ page.figure | escape }}" alt="{{ page.title | escape }}">{% endif %}
-  {{ content }}
+<p><a href="/#{{ page.section }}">← {{ page.section | capitalize }}</a></p>
+<article class="entry">
+  {% if page.figure %}<figure><img src="{{ page.figure | escape }}" alt="{{ page.title | escape }}"></figure>{% endif %}
+  <div>
+    {% include post-info.html item=page %}
+    <div class="body">{{ content }}</div>
+  </div>
 </article>
