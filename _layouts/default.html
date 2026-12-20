@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}Sridhar Prabhu</title>
+<style>
+body{margin:0;color:#202124;font:16px/1.6 system-ui,sans-serif}
+main{max-width:740px;margin:clamp(48px,12vh,130px) auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-evenly;gap:36px;text-align:center}
+h1{font-size:34px;font-weight:450;letter-spacing:-1px;margin:0 0 14px}
+header img{border-radius:50%;width:184px;height:184px}
+header img{object-fit:cover;object-position:center 76%}
+nav{display:flex;gap:32px;border-bottom:1px solid #ddd;margin:38px 0 26px}
+button{font:inherit;color:#555;background:none;border:0;padding:10px 0;border-bottom:2px solid transparent;cursor:pointer}
+button:hover,button[aria-selected=true]{color:#1769ac;border-color:currentColor}
+h2{font-size:18px;font-weight:600;margin:24px 0 4px}
+p{margin:6px 0 18px}
+@media(max-width:560px){header{flex-direction:column-reverse;gap:18px}header img{width:150px;height:150px}nav{justify-content:center}}
+header a{color:#1769ac;text-underline-offset:3px}
+a{color:#1769ac;text-underline-offset:3px}
+.entry{display:flex;align-items:center;gap:24px;position:relative;padding:18px;margin:0 -18px 12px;font-size:15px;line-height:1.45}
+.entry:hover,.entry:focus-within,.featured{background:#fffdd4}
+.entry img{width:160px;height:160px;object-fit:contain;flex:none}
+.entry h2{margin:0;font-size:16px}
+.entry a{text-decoration:none}
+.entry a:hover{text-decoration:underline}
+.entry h2 a::after{content:"";position:absolute;inset:0}
+.resources a{position:relative}
+.entry p{margin:12px 0 0}
+article{overflow-wrap:anywhere}
+.story img{max-width:100%;max-height:420px;display:block;margin:auto}
+@media(max-width:560px){.entry{flex-direction:column;align-items:stretch;gap:14px;margin:0 -10px;padding:14px}.entry img{width:100%;height:180px}}
+</style>
+<main>
+<header>
+<div>
+<h1>Sridhar Prabhu</h1>
+<p>Quantum Scientist at <a href="https://mcmahon.aep.cornell.edu">Cornell University</a></p>
+</div>
+<img src="/photo.jpg" alt="Sridhar Prabhu">
+</header>
+{{ content }}
+</main>
+</html>

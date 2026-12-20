@@ -1,1 +1,43 @@
-# sridharprabhu.github.io
+# Publishing on [my homepage](https://sridhar-prabhu.github.io/)
+
+Each post is one Markdown file. GitHub Pages builds the list and detail pages automatically, newest first.
+
+1. [Upload your figure](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/upload/main/media) and commit it to main. Use a simple filename like `waves.gif`. PNG, JPG, SVG, animated GIF and WebP work. A roughly square figure fits best.
+2. [Create a post](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/new/main/_posts). Name it `YYYY-MM-DD-short-title.md` using the publication date, for example `2026-01-12-wave-guide.md`. Use today or an earlier date. Future posts need a new build after their date.
+3. Copy the template below including both lines of three dashes. Change the text and filename. Choose `research` or `blogs` in lowercase.
+4. Commit to main. Check [deployment progress](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/actions), then refresh the homepage.
+
+```markdown
+---
+layout: post
+section: research
+title: "Title of my post"
+figure: /media/waves.gif
+alt: "Describe the figure for readers who cannot see it"
+authors: "Sridhar Prabhu and collaborators"
+venue: "Journal or conference"
+summary: "One or two sentences about the result."
+featured: false
+# destination: "https://example.org/paper"
+# resources:
+#   - label: "Paper"
+#     url: "https://example.org/paper"
+#   - label: "Code"
+#     url: "https://example.org/code"
+---
+
+Write the full post here. Use blank lines between paragraphs.
+
+## More details
+
+Use **bold text**, [a link](https://example.org) or another figure.
+
+![Describe the figure](/media/waves.gif)
+```
+
+- Delete any optional lines you don't need, including authors, venue, or the figure and alt pair for a text-only blog.
+- The whole row opens the full post. To open a paper or project instead, remove the leading `# ` from destination and replace the URL.
+- For separate links under the title, remove the leading `# ` from all resources lines. Preserve indentation. Use real URLs.
+- Set featured to true for a pale yellow background. Replace the sample image reference at the bottom or delete that line.
+- Add `published: false` above the closing dashes to hide a post. Files in this public repository remain public.
+- [Edit or hide the sample](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/edit/main/_posts/2026-01-01-example.md) or [browse posts](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/tree/main/_posts). Keep filenames stable to preserve links.

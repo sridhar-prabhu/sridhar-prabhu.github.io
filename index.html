@@ -1,57 +1,40 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sridhar Prabhu</title>
-<style>
-body{margin:0;color:#202124;font:16px/1.6 system-ui,sans-serif}
-main{max-width:740px;margin:clamp(48px,12vh,130px) auto;padding:0 24px}
-header{display:flex;align-items:center;justify-content:space-evenly;gap:36px;text-align:center}
-h1{font-size:34px;font-weight:450;letter-spacing:-1px;margin:0 0 14px}
-img{border-radius:50%;width:184px;height:184px}
-img{object-fit:cover;object-position:center 76%}
-nav{display:flex;gap:32px;border-bottom:1px solid #ddd;margin:38px 0 26px}
-button{font:inherit;color:#555;background:none;border:0;padding:10px 0;border-bottom:2px solid transparent;cursor:pointer}
-button:hover,button[aria-selected=true]{color:#1769ac;border-color:currentColor}
-h2{font-size:18px;font-weight:600;margin:24px 0 4px}
-p{margin:6px 0 18px}
-@media(max-width:560px){header{flex-direction:column-reverse;gap:18px}img{width:150px;height:150px}nav{justify-content:center}}
-header a{color:#1769ac;text-underline-offset:3px}
-</style>
-<main>
-<header>
-<div>
-<h1>Sridhar Prabhu</h1>
-<p>Quantum Scientist at <a href="https://mcmahon.aep.cornell.edu">Cornell University</a></p>
-</div>
-<img src="photo.jpg" alt="Sridhar Prabhu">
-</header>
-<nav role="tablist" aria-label="Profile sections">
-<button role="tab" id="r" aria-controls="research" aria-selected="true">Research</button>
-<button role="tab" id="c" aria-controls="cv" aria-selected="false" tabindex="-1">CV</button>
-<button role="tab" id="p" aria-controls="projects" aria-selected="false" tabindex="-1">Projects</button>
+---
+layout: default
+---
+<nav role="tablist" aria-label="Sections">
+  <button id="r" role="tab" aria-selected="true" aria-controls="research">Research</button>
+  <button id="b" role="tab" aria-selected="false" aria-controls="blogs" tabindex="-1">Blogs</button>
 </nav>
-<section role="tabpanel" id="research" aria-labelledby="r" tabindex="0">
-<p>Blah blah blah blah. Blah blah blah.</p>
-<h2>Blah blah blah</h2>
-Blah Blah, Blah Blah<br>
-<em>Blah blah</em>
-<p>Blah blah blah blah blah.</p>
+
+{% assign sections = "research,blogs" | split: "," %}
+{% for section in sections %}
+<section id="{{ section }}" role="tabpanel" aria-labelledby="{{ section | slice: 0 }}" {% unless forloop.first %}hidden{% endunless %}>
+  {% assign entries = site.posts | where: "section", section %}
+  {% for post in entries %}
+    {% assign destination = post.destination | default: post.url %}
+    <article class="entry{% if post.featured %} featured{% endif %}">
+      {% if post.figure %}<img src="{{ post.figure | escape }}" alt="{{ post.alt | escape }}">{% endif %}
+      <div>
+        <h2><a href="{{ destination | escape }}">{{ post.title | escape }}</a></h2>
+        {% if post.authors %}<div>{{ post.authors | escape }}</div>{% endif %}
+        <div>{% if post.venue %}<em>{{ post.venue | escape }}</em>, {% endif %}{{ post.date | date: "%B %Y" }}</div>
+        <div class="resources">
+          {% for link in post.resources %}
+            <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% unless forloop.last %} / {% endunless %}
+          {% endfor %}
+        </div>
+        <p>{{ post.summary | escape }}</p>
+      </div>
+    </article>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endfor %}
 </section>
-<section role="tabpanel" id="cv" aria-labelledby="c" tabindex="0" hidden>
-<h2>Education</h2>
-<p>Blah blah blah.</p>
-<h2>Experience</h2>
-<p>Blah blah blah.</p>
-</section>
-<section role="tabpanel" id="projects" aria-labelledby="p" tabindex="0" hidden>
-<h2>Blah blah</h2>
-<p>Blah blah blah blah.</p>
-</section>
-</main>
+{% endfor %}
 <script>
 const tabs = [...document.querySelectorAll('[role=tab]')];
 function show(active) {
+  history.replaceState(null, '', '#' + active.getAttribute('aria-controls'));
   for (const tab of tabs) {
     const selected = tab === active;
     tab.setAttribute('aria-selected', selected);
@@ -70,5 +53,5 @@ tabs.forEach((tab,i) => {
     show(target);
   };
 });
+if (location.hash === '#blogs') show(tabs[1]);
 </script>
-</html>
