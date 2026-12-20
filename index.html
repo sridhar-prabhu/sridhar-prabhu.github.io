@@ -20,7 +20,7 @@ layout: default
       <div>
         {% include post-info.html item=post preview=true %}
         {% unless post.destination %}
-          <div class="preview">{{ post.content | strip_html | normalize_whitespace | escape }}</div>
+          <div class="preview body">{{ post.content }}</div>
         {% endunless %}
       </div>
     </article>
@@ -62,9 +62,20 @@ for (const preview of document.querySelectorAll('.preview')) {
   function fit() {
     if (preview.hidden || !row.offsetWidth) return;
     const available = figure ? figure.getBoundingClientRect().bottom - preview.getBoundingClientRect().top : 0;
-    const lines = !figure || matchMedia('(max-width:640px)').matches
-      ? 3 : Math.max(1, Math.floor(available / parseFloat(getComputedStyle(preview).lineHeight)));
-    preview.style.setProperty('--lines', lines);
+    // Measure rendered blocks so paragraph spacing and headings count too.
+    const clamp = lines => preview.style.setProperty('--lines', lines);
+    if (!figure || matchMedia('(max-width:640px)').matches) {
+      clamp(3);
+      return;
+    }
+    let low = 1, high = Math.max(1, Math.ceil(available / 12));
+    while (low < high) {
+      const count = Math.ceil((low + high) / 2);
+      clamp(count);
+      if (preview.getBoundingClientRect().height <= available + 0.5) low = count;
+      else high = count - 1;
+    }
+    clamp(low);
   }
   const observer = new ResizeObserver(fit);
   observer.observe(row);
