@@ -36,6 +36,8 @@ time{white-space:nowrap;color:#60646b;font-size:14px}
 article{overflow-wrap:anywhere}
 .story{max-width:800px;margin:32px auto}.story img{max-width:100%;max-height:420px;display:block;margin:auto}
 @media(max-width:800px){.entry{flex-direction:column;align-items:stretch;gap:14px;margin:0 -10px;padding:14px}.entry img{width:100%;margin:auto}}
+article img[role="button"]{position:relative;z-index:1;cursor:pointer}
+article img[role="button"]:focus-visible{outline:2px solid #1769ac;outline-offset:3px}
 </style>
 <main>
 <header>
@@ -47,4 +49,5 @@ article{overflow-wrap:anywhere}
 </header>
 {{ content }}
 </main>
+<script src="/gif.js?v={{ site.time | date: '%s' }}"></script>
 </html>

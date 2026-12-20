@@ -2,7 +2,7 @@
 
 Each post is one Markdown file. GitHub Pages builds the list and detail pages automatically, newest first.
 
-1. [Upload your figure](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/upload/main/media) and commit it to main. Use a simple filename like `waves.gif`. PNG, JPG, SVG, animated GIF and WebP work. A roughly square figure fits best.
+1. [Upload your figure](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/upload/main/media) and commit it to main. Use a simple filename like `waves.gif`. PNG, JPG, SVG, animated GIF and WebP work. Uploaded GIFs show their first frame until hovered. Tap or press Enter to toggle playback. Click the title to open the post. A roughly square figure fits best.
 2. [Create a post](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/new/main/_posts). Name it `YYYY-MM-DD-short-title.md` using the publication date, for example `2026-01-12-wave-guide.md`. Use today or an earlier date. Future posts need a new build after their date.
 3. Copy the template below including both lines of three dashes. Change the text and filename. Choose `research` or `blogs` in lowercase.
 4. Commit to main. Check [deployment progress](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/actions), then refresh the homepage.
