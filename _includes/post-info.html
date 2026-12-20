@@ -1,6 +1,6 @@
 {% assign item = include.item %}
 <div class="headline">
-  <h2>{% if include.preview %}<a href="{{ item.destination | default: item.url | escape }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</h2>
+  <h2>{% if include.preview %}<a href="{% if item.destination %}{{ item.destination | escape }}{% else %}{{ item.url | escape }}?v={{ site.time | date: '%s' }}{% endif %}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</h2>
   <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%B %Y" }}</time>
 </div>
 {% if item.authors %}<div class="authors">{{ item.authors | escape }}</div>{% endif %}
