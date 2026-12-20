@@ -9,29 +9,65 @@ main{max-width:740px;margin:clamp(48px,12vh,130px) auto;padding:0 24px}
 header{display:flex;align-items:center;justify-content:space-evenly;gap:36px;text-align:center}
 h1{font-size:34px;font-weight:450;letter-spacing:-1px;margin:0 0 14px}
 img{border-radius:50%;width:184px;height:184px}
-a{color:#1769ac;text-decoration:none}
-a:hover,a:focus-visible{color:#b65200;text-decoration:underline}
-span{margin:0 12px;color:#999}
-@media(max-width:560px){header{flex-direction:column-reverse;gap:20px}img{width:144px;height:144px}}
+img{object-fit:cover;object-position:center 76%}
+nav{display:flex;gap:32px;border-bottom:1px solid #ddd;margin:38px 0 26px}
+button{font:inherit;color:#555;background:none;border:0;padding:10px 0;border-bottom:2px solid transparent;cursor:pointer}
+button:hover,button[aria-selected=true]{color:#1769ac;border-color:currentColor}
+h2{font-size:18px;font-weight:600;margin:24px 0 4px}
+p{margin:6px 0 18px}
+@media(max-width:560px){header{flex-direction:column-reverse;gap:18px}img{width:150px;height:150px}nav{justify-content:center}}
 </style>
 <main>
 <header>
 <div>
 <h1>Blah Blah</h1>
 <p>Blah blah blah. Blah blah blah blah blah.</p>
-<nav><a href="mailto:blah@example.com">Email</a><span>/</span><a href="https://example.com">CV</a><span>/</span><a href="https://github.com/sridhar-prabhu">GitHub</a></nav>
 </div>
-<img src="https://avatars.githubusercontent.com/u/31309627?v=4" alt="">
+<img src="photo.jpg" alt="Profile portrait">
 </header>
-<section style="margin-top:48px">
-<h2 style="font-weight:450">Research</h2>
+<nav role="tablist" aria-label="Profile sections">
+<button role="tab" id="r" aria-controls="research" aria-selected="true">Research</button>
+<button role="tab" id="c" aria-controls="cv" aria-selected="false" tabindex="-1">CV</button>
+<button role="tab" id="p" aria-controls="projects" aria-selected="false" tabindex="-1">Projects</button>
+</nav>
+<section role="tabpanel" id="research" aria-labelledby="r" tabindex="0">
 <p>Blah blah blah blah. Blah blah blah.</p>
-<article>
-<strong><a href="https://example.com">Blah blah blah</a></strong><br>
+<h2>Blah blah blah</h2>
 Blah Blah, Blah Blah<br>
 <em>Blah blah</em>
 <p>Blah blah blah blah blah.</p>
-</article>
+</section>
+<section role="tabpanel" id="cv" aria-labelledby="c" tabindex="0" hidden>
+<h2>Education</h2>
+<p>Blah blah blah.</p>
+<h2>Experience</h2>
+<p>Blah blah blah.</p>
+</section>
+<section role="tabpanel" id="projects" aria-labelledby="p" tabindex="0" hidden>
+<h2>Blah blah</h2>
+<p>Blah blah blah blah.</p>
 </section>
 </main>
+<script>
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function show(active) {
+  for (const tab of tabs) {
+    const selected = tab === active;
+    tab.setAttribute('aria-selected', selected);
+    tab.tabIndex = selected ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+tabs.forEach((tab,i) => {
+  tab.onclick = () => show(tab);
+  tab.onkeydown = event => {
+    const next = {ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const target = tabs.at(next % tabs.length);
+    target.focus();
+    show(target);
+  };
+});
+</script>
 </html>
