@@ -67,11 +67,14 @@ async function prepareGif(image) {
   }
 
   // Skip black lead-in frames before the first slide.
+  // The sensing animation fades in from black. Frame 25 shows the full first slide.
+  const startFrame = new URL(image.src).pathname.endsWith('/qcds_gif.gif') ? 25 : 0;
   const sample = document.createElement('canvas');
   sample.width = sample.height = 48;
   const preview = sample.getContext('2d',{willReadFrequently:true});
   for (let n=0; n<frames.length; n++) {
     paint(n,await decode(frames[n]));
+    if (n < startFrame) continue;
     preview.drawImage(canvas,0,0,48,48);
     const pixels = preview.getImageData(0,0,48,48).data;
     if (pixels.some((value,k) => k%4 !== 3 && value > 12)) break;
