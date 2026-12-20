@@ -33,7 +33,7 @@ Use **bold text**, [a link](https://example.org) or another figure.
 ```
 
 - Delete any optional lines you don't need, including authors, venue, or the figure line for a text-only blog.
-- The date next to the title comes from the filename. Authors go under the title. The summary appears on the homepage and full post. Write the expanded text below the second `---` and remove the sample paragraphs and image.
+- The date next to the title comes from the filename. Authors go under the title. The summary appears on the homepage and full post. Use Markdown for links, for example `summary: "Read the [paper](https://example.org/paper) or explore the [code](https://example.org/code)."` Write the expanded text below the second `---` and remove the sample paragraphs and image.
 - Each resource uses two lines. Repeat the label and URL pair for arXiv, Twitter, data, or any other links. Keep indentation. Delete the whole resources block for no links.
 - Clicking the row opens the full post. To bypass it, add `destination: "https://example.org/paper"` above the closing dashes.
 - Add `published: false` above the closing dashes to hide a post. Files in this public repository remain public.

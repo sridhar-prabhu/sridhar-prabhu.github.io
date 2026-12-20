@@ -12,4 +12,4 @@
   </div>
 {% endif %}
 {% if item.venue %}<em>{{ item.venue | escape }}</em>{% endif %}
-{% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}
+{% if item.summary %}<div class="summary">{{ item.summary | markdownify }}</div>{% endif %}
