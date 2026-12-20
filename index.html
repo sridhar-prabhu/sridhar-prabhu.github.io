@@ -20,9 +20,7 @@ layout: default
       <div>
         {% include post-info.html item=post preview=true %}
         {% unless post.destination %}
-          <div class="preview" hidden></div>
-          <div class="body" id="details-{{ section }}-{{ forloop.index }}" hidden>{{ post.content }}</div>
-          <button class="less" hidden>Show less</button>
+          <div class="preview">{{ post.content | strip_html | normalize_whitespace | escape }}</div>
         {% endunless %}
       </div>
     </article>
@@ -59,17 +57,7 @@ if (location.hash === '#blogs') show(tabs[1]);
 <script>
 for (const preview of document.querySelectorAll('.preview')) {
   const row = preview.closest('article');
-  const body = row.querySelector('.body');
-  const title = row.querySelector('.headline a');
-  const less = row.querySelector('.less');
   const figure = row.querySelector('figure');
-  preview.textContent = body.textContent.trim().replace(/\s+/g,' ');
-  if (!body.children.length && !preview.textContent) continue;
-  row.classList.add('expandable');
-  title.setAttribute('aria-controls',body.id);
-  title.setAttribute('aria-expanded','false');
-  preview.hidden = false;
-
   // Use the space below the summary, keeping at least one line on short rows.
   function fit() {
     if (preview.hidden || !row.offsetWidth) return;
@@ -83,20 +71,5 @@ for (const preview of document.querySelectorAll('.preview')) {
   if (figure) observer.observe(figure);
   fit();
 
-  row.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = event.target.closest('a,button,canvas,video,audio,input,summary');
-    if (target && target !== title && target !== less) return;
-    if (!target && (!body.hidden && body.contains(event.target) || window.getSelection().toString())) return;
-    event.preventDefault();
-    const open = body.hidden;
-    body.hidden = less.hidden = !open;
-    preview.hidden = open;
-    title.setAttribute('aria-expanded', String(open));
-    if (!open) {
-      fit();
-      if (target === less) title.focus();
-    }
-  });
 }
 </script>

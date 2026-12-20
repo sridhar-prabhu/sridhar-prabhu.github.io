@@ -3,6 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Sridhar Prabhu</title>
+<script>
+function readTheme() {
+  try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; }
+  catch { return 'light'; }
+}
+document.documentElement.dataset.theme = readTheme();
+</script>
 <style>
 body{margin:0;color:#202124;font:16px/1.6 system-ui,sans-serif}
 main{max-width:1100px;margin:clamp(48px,12vh,130px) auto;padding:0 24px}
@@ -25,10 +32,11 @@ a{color:#1769ac;text-underline-offset:3px}
 .body :is(img,canvas){max-width:100%;height:auto}
 .body a{text-decoration:underline}
 .entry .headline a{color:black}
-.entry.expandable{cursor:pointer}
+.entry .headline a::after{content:"";position:absolute;inset:0}
+.entry a:not(.headline a){position:relative;z-index:1}
+.preview:empty{display:none!important}
 .entry .body{cursor:auto}
 .preview:not([hidden]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines,3);overflow:hidden;margin-top:12px}
-.less{color:#1769ac;padding:8px 0 0}
 .entry .body h2{margin-top:18px}
 .entry>div{flex:1;min-width:0}
 .headline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
@@ -50,7 +58,34 @@ mark,.entry.featured{background:#fffdd4;color:inherit}
 .intro{margin-bottom:24px}
 .gif-player{background:white;aspect-ratio:auto}
 .story .gif-player{height:auto;width:auto;object-fit:contain}
+#theme{position:absolute;right:20px;top:14px;border:1px solid #ccd1d6;border-radius:20px;padding:5px 12px;font-size:14px;display:flex;align-items:center;gap:6px}
+#theme:hover{border-color:currentColor}
+[data-theme=dark]{background:#15171a;color-scheme:dark}
+[data-theme=dark] body{color:#eee}
+[data-theme=dark] :is(button,time){color:#c2c7cf}
+[data-theme=dark] :is(a,button:hover,button[aria-selected=true]){color:#90caff}
+[data-theme=dark] .entry .headline a{color:#fff}
+[data-theme=dark] :is(nav,.entry + .entry,#theme){border-color:#484c52}
+[data-theme=dark] :is(mark,.entry.featured){background:#383423}
+[data-theme=dark] .entry.featured{box-shadow:12px 0 #383423,-12px 0 #383423}
+@media(max-width:640px){main{margin-top:66px}}
 </style>
+<button type="button" id="theme">Dark mode</button>
+<script>
+const themeButton = document.getElementById('theme');
+function applyTheme(value) {
+  document.documentElement.dataset.theme = value;
+  themeButton.textContent = value === 'dark' ? '☀ Light mode' : '☾ Dark mode';
+}
+applyTheme(readTheme());
+themeButton.onclick = () => {
+  const value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(value);
+  try { localStorage.setItem('theme', value); } catch {}
+};
+window.addEventListener('pageshow', event => { if (event.persisted) applyTheme(readTheme()); });
+window.addEventListener('storage', () => applyTheme(readTheme()));
+</script>
 <main>
 <header>
 <div>
