@@ -11,19 +11,10 @@ layout: default
 <section id="{{ section }}" role="tabpanel" aria-labelledby="{{ section | slice: 0 }}" {% unless forloop.first %}hidden{% endunless %}>
   {% assign entries = site.posts | where: "section", section %}
   {% for post in entries %}
-    {% assign destination = post.destination | default: post.url %}
-    <article class="entry{% if post.featured %} featured{% endif %}">
+    <article class="entry">
       {% if post.figure %}<img src="{{ post.figure | escape }}" alt="{{ post.alt | escape }}">{% endif %}
       <div>
-        <h2><a href="{{ destination | escape }}">{{ post.title | escape }}</a></h2>
-        {% if post.authors %}<div>{{ post.authors | escape }}</div>{% endif %}
-        <div>{% if post.venue %}<em>{{ post.venue | escape }}</em>, {% endif %}{{ post.date | date: "%B %Y" }}</div>
-        <div class="resources">
-          {% for link in post.resources %}
-            <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% unless forloop.last %} / {% endunless %}
-          {% endfor %}
-        </div>
-        <p>{{ post.summary | escape }}</p>
+        {% include post-info.html item=post preview=true %}
       </div>
     </article>
   {% else %}

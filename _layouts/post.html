@@ -3,9 +3,7 @@ layout: default
 ---
 <article class="story">
   <p><a href="/#{{ page.section }}">← {{ page.section | capitalize }}</a></p>
-  <h2>{{ page.title | escape }}</h2>
-  <p>{{ page.authors | escape }} {% if page.venue %}{{ page.venue | escape }} · {% endif %}{{ page.date | date: "%B %Y" }}</p>
+  {% include post-info.html item=page %}
   {% if page.figure %}<img src="{{ page.figure | escape }}" alt="{{ page.alt | escape }}">{% endif %}
   {{ content }}
-  {% for link in page.resources %}<p><a href="{{ link.url | escape }}">{{ link.label | escape }}</a></p>{% endfor %}
 </article>

@@ -1,0 +1,15 @@
+{% assign item = include.item %}
+<div class="headline">
+  <h2>{% if include.preview %}<a href="{{ item.destination | default: item.url | escape }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</h2>
+  <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%B %Y" }}</time>
+</div>
+{% if item.authors %}<div class="authors">{{ item.authors | escape }}</div>{% endif %}
+{% if item.resources.size > 0 %}
+  <div class="resources">
+    {% for link in item.resources %}
+      <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>{% unless forloop.last %} / {% endunless %}
+    {% endfor %}
+  </div>
+{% endif %}
+{% if item.venue %}<em>{{ item.venue | escape }}</em>{% endif %}
+{% if item.summary %}<p>{{ item.summary | escape }}</p>{% endif %}

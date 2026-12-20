@@ -17,13 +17,11 @@ alt: "Describe the figure for readers who cannot see it"
 authors: "Sridhar Prabhu and collaborators"
 venue: "Journal or conference"
 summary: "One or two sentences about the result."
-featured: false
-# destination: "https://example.org/paper"
-# resources:
-#   - label: "Paper"
-#     url: "https://example.org/paper"
-#   - label: "Code"
-#     url: "https://example.org/code"
+resources:
+  - label: "arXiv"
+    url: "https://example.org/paper"
+  - label: "Twitter"
+    url: "https://example.org/code"
 ---
 
 Write the full post here. Use blank lines between paragraphs.
@@ -36,8 +34,8 @@ Use **bold text**, [a link](https://example.org) or another figure.
 ```
 
 - Delete any optional lines you don't need, including authors, venue, or the figure and alt pair for a text-only blog.
-- The whole row opens the full post. To open a paper or project instead, remove the leading `# ` from destination and replace the URL.
-- For separate links under the title, remove the leading `# ` from all resources lines. Preserve indentation. Use real URLs.
-- Set featured to true for a pale yellow background. Replace the sample image reference at the bottom or delete that line.
+- The date next to the title comes from the filename. Authors go under the title. The summary appears on the homepage and full post. Write the expanded text below the second `---` and remove the sample paragraphs and image.
+- Each resource uses two lines. Repeat the label and URL pair for arXiv, Twitter, data, or any other links. Keep indentation. Delete the whole resources block for no links.
+- Clicking the row opens the full post. To bypass it, add `destination: "https://example.org/paper"` above the closing dashes.
 - Add `published: false` above the closing dashes to hide a post. Files in this public repository remain public.
-- [Edit or hide the sample](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/edit/main/_posts/2026-01-01-example.md) or [browse posts](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/tree/main/_posts). Keep filenames stable to preserve links.
+- [Edit the existing research post](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/edit/main/_posts/2026-01-01-example.md) or [browse posts](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/tree/main/_posts). Keep filenames stable to preserve links.
