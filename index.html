@@ -9,9 +9,13 @@ layout: default
 {% assign sections = "research,blogs" | split: "," %}
 {% for section in sections %}
 <section id="{{ section }}" role="tabpanel" aria-labelledby="{{ section | slice: 0 }}" {% unless forloop.first %}hidden{% endunless %}>
+  {% if section == "research" %}
+    {% capture introduction %}{% include research.md %}{% endcapture %}
+    <div class="intro">{{ introduction | markdownify }}</div>
+  {% endif %}
   {% assign entries = site.posts | where: "section", section %}
   {% for post in entries %}
-    <article class="entry">
+    <article class="entry{% if post.featured %} featured{% endif %}">
       {% if post.figure %}<img src="{{ post.figure | escape }}" alt="{{ post.title | escape }}">{% endif %}
       <div>
         {% include post-info.html item=post preview=true %}

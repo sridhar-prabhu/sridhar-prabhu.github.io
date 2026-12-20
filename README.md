@@ -1,5 +1,9 @@
 # Publishing on [my homepage](https://sridhar-prabhu.github.io/)
 
+[Edit the Research introduction](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/edit/main/_includes/research.md). Wrap highlighted words in `<mark>...</mark>`.
+
+Set `featured: true` in a post for a pale yellow background. Set it to `false` or omit it for white.
+
 Each post is one Markdown file. GitHub Pages builds the list and detail pages automatically, newest first.
 
 1. [Upload your figure](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/upload/main/media) and commit it to main. Use a simple filename like `waves.gif`. PNG, JPG, SVG, animated GIF and WebP work. Uploaded GIFs show their first frame until hovered. Tap or press Enter to toggle playback. Click the title to open the post. A roughly square figure fits best.
@@ -11,6 +15,7 @@ Each post is one Markdown file. GitHub Pages builds the list and detail pages au
 ---
 layout: post
 section: research
+featured: false
 title: "Title of my post"
 figure: /media/waves.gif
 authors: "Sridhar Prabhu and collaborators"
