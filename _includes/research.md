@@ -1,1 +1,1 @@
-I'm interested in computer vision, deep learning, generative AI, and image processing. Much of my research is about reconstructing and generating the world from images. Some papers are <mark>highlighted</mark>.
+I am an experimental quantum information scientist broadly interested in quantum sensing, learning and computing. Some papers are <mark>highlighted</mark>.
