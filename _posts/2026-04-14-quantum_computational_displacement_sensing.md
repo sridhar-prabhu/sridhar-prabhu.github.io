@@ -18,4 +18,4 @@ Well, if you really only wanted to know the class, you don't have to estimate th
 
 We introduce a quantum computational displacement sensing protocol which "predicts" the class in the quantum domain, mapping it onto the state of the qubit. All you then need to do is to measure the qubit.
 
-Even with all the measurement imperfects, we showed how this approach can be more accurate than the conventional approach which relies on estimating the signal first!
+Even with all the measurement imperfections, we showed how this approach can be more accurate than the conventional approach which relies on estimating the signal first!
