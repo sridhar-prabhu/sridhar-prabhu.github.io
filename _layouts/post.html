@@ -6,6 +6,10 @@ layout: default
   main:has(.full-post figure){max-width:1400px}
   .full-post figure{width:min(calc(69vw - 33.12px), calc(100% - 310px));max-width:720px}
   .full-post .headline{flex-wrap:wrap;row-gap:4px}
+  @media(min-width:641px){
+    .full-post figure{position:sticky;top:24px;align-self:flex-start}
+    .full-post figure :is(img,canvas,video){max-height:calc(100vh - 48px);object-fit:contain}
+  }
   @media(max-width:640px){.full-post figure{width:100%}}
 </style>
 <p><a href="/#{{ page.section }}">← {{ page.section | capitalize }}</a></p>
