@@ -3,7 +3,7 @@ layout: default
 ---
 <p><a href="/#{{ page.section }}">← {{ page.section | capitalize }}</a></p>
 <article class="entry">
-  {% if page.figure %}<figure><img src="{{ page.figure | escape }}" alt="{{ page.title | escape }}"></figure>{% endif %}
+  {% if page.figure %}{% include figure.html item=page %}{% endif %}
   <div>
     {% include post-info.html item=page %}
     <div class="body">{{ content }}</div>

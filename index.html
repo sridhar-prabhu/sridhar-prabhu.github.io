@@ -16,7 +16,7 @@ layout: default
   {% assign entries = site.posts | where: "section", section %}
   {% for post in entries %}
     <article class="entry{% if post.featured %} featured{% endif %}">
-      {% if post.figure %}<figure><img src="{{ post.figure | escape }}" alt="{{ post.title | escape }}"></figure>{% endif %}
+      {% if post.figure %}{% include figure.html item=post %}{% endif %}
       <div>
         {% include post-info.html item=post preview=true %}
         {% unless post.destination %}

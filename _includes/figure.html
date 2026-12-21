@@ -1,0 +1,11 @@
+{% assign extension = include.item.figure | split: "." | last | downcase %}
+<figure>
+{% if extension == "mp4" %}
+  <video muted playsinline loop preload="auto" controls aria-label="{{ include.item.title | escape }}"
+    src="{{ include.item.figure | escape }}"
+    onpointerenter="if(event.pointerType==='mouse') this.play().catch(()=>{})"
+    onpointerleave="if(event.pointerType==='mouse') this.pause()"></video>
+{% else %}
+  <img src="{{ include.item.figure | escape }}" alt="{{ include.item.title | escape }}">
+{% endif %}
+</figure>

@@ -28,7 +28,7 @@ a{color:#1769ac;text-underline-offset:3px}
 .entry{display:flex;align-items:flex-start;gap:clamp(20px,3vw,40px);position:relative;padding:22px 0;font-size:16px;line-height:1.5}
 .entry + .entry{border-top:1px solid #ddd}
 .entry figure{margin:0;width:34.5%;max-width:360px;flex:none}
-.entry figure :is(img,canvas){display:block;width:100%;height:auto}
+.entry figure :is(img,canvas,video){display:block;width:100%;height:auto}
 .body :is(img,canvas){max-width:100%;height:auto}
 .body a{text-decoration:underline}
 .entry .headline a{color:black}
@@ -70,6 +70,7 @@ mark,.entry.featured{background:#fffdd4;color:inherit}
 [data-theme=dark] :is(mark,.entry.featured){background:#383423}
 [data-theme=dark] .entry.featured{box-shadow:12px 0 #383423,-12px 0 #383423}
 @media(max-width:640px){main{margin-top:66px}}
+figure video{position:relative;z-index:1}
 </style>
 <button type="button" id="theme">Dark mode</button>
 <script>
