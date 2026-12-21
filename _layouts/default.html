@@ -74,6 +74,12 @@ figure video{position:relative;z-index:1}
 .profile-links{display:flex;justify-content:center;gap:12px;color:#898989}
 .profile-links a{text-decoration:none}
 .profile-links a:hover{text-decoration:underline}
+#reveal,#copy-address{padding:0;border:0;color:#1769ac}
+[data-theme=dark] :is(#reveal,#copy-address){color:#90caff}
+#reveal:hover,#copy-address:hover{text-decoration:underline}
+#contact{margin-top:10px}
+#copy-address{margin-left:10px;font-size:14px}
+.profile-links{flex-wrap:wrap;gap:clamp(6px,2vw,12px)}
 </style>
 <button type="button" id="theme">Light mode</button>
 <script>
@@ -97,10 +103,49 @@ window.addEventListener('storage', () => applyTheme(readTheme()));
 <h1>Sridhar Prabhu</h1>
 <p>Quantum Scientist at <a href="https://mcmahon.aep.cornell.edu">Cornell University</a></p>
 <div class="profile-links">
-  <a href="/curriculum_vitae.pdf">CV</a> /
+  <a href="/curriculum_vitae.pdf?v=5777707f">CV</a> /
   <a href="https://x.com/SridharPrabhu98">Twitter</a> /
-  <a href="https://scholar.google.com/citations?user=rO3qVL8AAAAJ">Scholar</a>
+  <a href="https://scholar.google.com/citations?user=rO3qVL8AAAAJ">Scholar</a> /
+  <button id="reveal" aria-expanded="false" aria-controls="contact">Email</button>
 </div>
+<div id="contact" hidden>
+  <a id="mail"></a>
+  <button id="copy-address" aria-live="polite">Copy</button>
+</div>
+<script>
+{
+  const reveal = document.getElementById('reveal');
+  const panel = document.getElementById('contact');
+  const mail = document.getElementById('mail');
+  const copy = document.getElementById('copy-address');
+  reveal.onclick = () => {
+    if (panel.hidden) {
+      const address = ['svp36', ['cornell','edu'].join('.')].join('@');
+      mail.textContent = address;
+      mail.href = 'mailto:' + address;
+    } else {
+      mail.removeAttribute('href');
+      mail.textContent = '';
+    }
+    panel.hidden = !panel.hidden;
+    reveal.setAttribute('aria-expanded', String(!panel.hidden));
+    copy.textContent = 'Copy';
+  };
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(mail.textContent);
+      copy.textContent = 'Copied!';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(mail);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copy.textContent = 'Use ⌘C or Ctrl+C';
+    }
+  };
+}
+</script>
 </div>
 <img src="/photo.jpg" alt="Sridhar Prabhu">
 </header>
