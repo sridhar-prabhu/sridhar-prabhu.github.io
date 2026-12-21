@@ -16,4 +16,4 @@ Imagine a weak signal that can take one of two shapes. You could try to reconstr
 
 Which approach works better depends on the signal, the noise, and what you can measure. A useful first step is to write down the decision you need to make. What information could you throw away and still get the answer right?
 
-[Read more about quantum computational sensing](https://arxiv.org/abs/2507.16918).
+Read more about [quantum computational sensing]({% post_url 2025-07-22-quantum_computational_sensing %}) or see the [paper on arXiv](https://arxiv.org/abs/2507.16918).

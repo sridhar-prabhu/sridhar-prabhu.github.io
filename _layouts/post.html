@@ -3,6 +3,7 @@ layout: default
 ---
 <style>
   /* Keep room for the article alongside a double-width figure. */
+  main{max-width:740px}
   main:has(.full-post figure){max-width:1400px}
   .full-post figure{width:min(calc(69vw - 33.12px), calc(100% - 310px));max-width:720px}
   .full-post .headline{flex-wrap:wrap;row-gap:4px}
@@ -16,9 +17,7 @@ layout: default
 <article class="entry full-post">
   {% if page.figure and page.figure != "" %}
         {% include figure.html item=page %}
-      {% elsif page.section == "blogs" %}
-        <figure class="media-space" aria-hidden="true"></figure>
-      {% endif %}
+  {% endif %}
   <div>
     {% include post-info.html item=page %}
     <div class="body">{{ content }}</div>
