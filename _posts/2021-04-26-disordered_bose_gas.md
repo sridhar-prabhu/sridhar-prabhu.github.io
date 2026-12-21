@@ -2,7 +2,7 @@
 layout: post
 section: research
 title: "Bath mediated decay of density waves in a disordered Bose lattice gas"
-figure: /media/qcs_perspective_gif.mp4
+figure: /media/bose_gas.png
 summary: "**S.P.**, Erich J. Mueller
 [arXiv](https://arxiv.org/abs/2104.12648)"
 featured: false
