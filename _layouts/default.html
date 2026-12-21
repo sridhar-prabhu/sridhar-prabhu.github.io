@@ -5,8 +5,8 @@
 <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Sridhar Prabhu</title>
 <script>
 function readTheme() {
-  try { return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; }
-  catch { return 'light'; }
+  try { return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; }
+  catch { return 'dark'; }
 }
 document.documentElement.dataset.theme = readTheme();
 </script>
@@ -71,8 +71,11 @@ mark,.entry.featured{background:#fffdd4;color:inherit}
 [data-theme=dark] .entry.featured{box-shadow:12px 0 #383423,-12px 0 #383423}
 @media(max-width:640px){main{margin-top:66px}}
 figure video{position:relative;z-index:1}
+.profile-links{display:flex;justify-content:center;gap:12px;color:#898989}
+.profile-links a{text-decoration:none}
+.profile-links a:hover{text-decoration:underline}
 </style>
-<button type="button" id="theme">Dark mode</button>
+<button type="button" id="theme">Light mode</button>
 <script>
 const themeButton = document.getElementById('theme');
 function applyTheme(value) {
@@ -93,6 +96,11 @@ window.addEventListener('storage', () => applyTheme(readTheme()));
 <div>
 <h1>Sridhar Prabhu</h1>
 <p>Quantum Scientist at <a href="https://mcmahon.aep.cornell.edu">Cornell University</a></p>
+<div class="profile-links">
+  <a href="/curriculum_vitae.pdf">CV</a> /
+  <a href="https://x.com/SridharPrabhu98">Twitter</a> /
+  <a href="https://scholar.google.com/citations?user=rO3qVL8AAAAJ">Scholar</a>
+</div>
 </div>
 <img src="/photo.jpg" alt="Sridhar Prabhu">
 </header>
