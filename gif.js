@@ -112,19 +112,25 @@ async function prepareGif(image) {
   canvas.setAttribute('role','button');
   canvas.setAttribute('aria-label','Animation: ' + image.alt);
   canvas.setAttribute('aria-pressed','false');
-  canvas.title = 'Hover to play. Tap or press Enter to pause or resume.';
-  canvas.onpointerenter = e => { if (e.pointerType === 'mouse') play(true); };
-  canvas.onpointerleave = e => { if (e.pointerType === 'mouse') play(false); };
-  canvas.onclick = e => { if (e.pointerType !== 'mouse') play(!running); };
+  const autoplay = Boolean(image.closest('.full-post'));
+  if (autoplay) {
+    canvas.title = 'Click, tap or press Enter to pause or resume.';
+    canvas.onclick = () => play(!running);
+  } else {
+    canvas.title = 'Hover to play. Tap or press Enter to pause or resume.';
+    canvas.onpointerenter = e => { if (e.pointerType === 'mouse') play(true); };
+    canvas.onpointerleave = e => { if (e.pointerType === 'mouse') play(false); };
+    canvas.onclick = e => { if (e.pointerType !== 'mouse') play(!running); };
+    canvas.onblur = () => play(false);
+  }
   canvas.onkeydown = e => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       if (!e.repeat) play(!running);
     }
   };
-  canvas.onblur = () => play(false);
   image.replaceWith(canvas);
-  if (matchMedia('(hover: hover)').matches && canvas.matches(':hover')) play(true);
+  if (autoplay || (matchMedia('(hover: hover)').matches && canvas.matches(':hover'))) play(true);
 }
 for (const image of document.querySelectorAll('article img')) {
   prepareGif(image).catch(() => {}); // Keep the original GIF if decoding fails.
