@@ -2,7 +2,7 @@
 layout: post
 section: research
 title: "Quantum computational sensing"
-figure: /media/qcs_perspective_gif.mp4
+figure: /media/qcs_perspective.gif
 summary: "Saeed A. Khan\\*, **S.P.**\\*, Logan G. Wright, Valla Fatemi, Peter L. McMahon
 [arXiv](https://arxiv.org/abs/2507.16918) / [twitter](https://x.com/peterlmcmahon/status/1948202473514033575?a=1BsfFMnLqwRMV13eH8Q&s=20)"
 featured: true
