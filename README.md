@@ -2,13 +2,19 @@
 
 [Edit the Research introduction](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/edit/main/_includes/research.md). Wrap highlighted words in `<mark>...</mark>`.
 
-Set `featured: true` in a post for a pale yellow background. Set it to `false` or omit it for white.
+## Blogs
+
+[Edit the sample blog](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/edit/main/_posts/2026-12-20-what-should-a-sensor-tell-us.md) or copy it into a new file in `_posts`. Use a filename like `2026-12-20-my-topic.md` and keep `section: blogs`. The first paragraphs form the preview. Leave out the figure line for a text-only post, or uncomment it to add media. Blogs ignore highlighting.
+
+## Research
+
+Set `featured: true` for a highlighted research post. Omit it for the normal background.
 
 Each post is one Markdown file. GitHub Pages builds the list and detail pages automatically, newest first.
 
 1. [Upload your figure](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/upload/main/media) and commit it to main. Use a simple filename like `waves.gif`. PNG, JPG, SVG, animated GIF, MP4 and WebP work. Uploaded GIFs show their first frame until hovered. Tap or press Enter to toggle playback. Click the title to open the post. A roughly square figure fits best.
 2. [Create a post](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/new/main/_posts). Name it `YYYY-MM-DD-short-title.md` using the publication date, for example `2026-01-12-wave-guide.md`. Keep the `.md` extension or the post will be skipped. Use today or an earlier date. Future posts need a new build after their date.
-3. Copy the template below including both lines of three dashes. Change the text and filename. Choose `research` or `blogs` in lowercase.
+3. Copy the template below including both lines of three dashes. Change the text and filename. For blogs use the sample above.
 4. Commit to main. Check [deployment progress](https://github.com/sridhar-prabhu/sridhar-prabhu.github.io/actions), then refresh the homepage.
 
 ```markdown

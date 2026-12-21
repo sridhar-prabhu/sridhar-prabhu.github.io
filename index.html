@@ -15,8 +15,12 @@ layout: default
   {% endif %}
   {% assign entries = site.posts | where: "section", section %}
   {% for post in entries %}
-    <article class="entry{% if post.featured %} featured{% endif %}">
-      {% if post.figure %}{% include figure.html item=post %}{% endif %}
+    <article class="entry{% if section == "research" and post.featured %} featured{% endif %}">
+      {% if post.figure and post.figure != "" %}
+        {% include figure.html item=post %}
+      {% elsif post.section == "blogs" %}
+        <figure class="media-space" aria-hidden="true"></figure>
+      {% endif %}
       <div>
         {% include post-info.html item=post preview=true %}
         {% unless post.destination %}
@@ -57,7 +61,7 @@ if (location.hash === '#blogs') show(tabs[1]);
 <script>
 for (const preview of document.querySelectorAll('.preview')) {
   const row = preview.closest('article');
-  const figure = row.querySelector('figure');
+  const figure = row.querySelector('figure:not(.media-space)');
   // Use the space below the summary, keeping at least one line on short rows.
   function fit() {
     if (preview.hidden || !row.offsetWidth) return;

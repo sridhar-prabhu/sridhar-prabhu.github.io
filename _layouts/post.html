@@ -14,7 +14,11 @@ layout: default
 </style>
 <p><a href="/#{{ page.section }}">← {{ page.section | capitalize }}</a></p>
 <article class="entry full-post">
-  {% if page.figure %}{% include figure.html item=page %}{% endif %}
+  {% if page.figure and page.figure != "" %}
+        {% include figure.html item=page %}
+      {% elsif page.section == "blogs" %}
+        <figure class="media-space" aria-hidden="true"></figure>
+      {% endif %}
   <div>
     {% include post-info.html item=page %}
     <div class="body">{{ content }}</div>
