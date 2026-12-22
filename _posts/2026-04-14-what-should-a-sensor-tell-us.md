@@ -1,7 +1,7 @@
 ---
 layout: post
 section: blogs
-title: "Approaching the fundamental limits of learning"
+title: "Learning at the quantum limit"
 figure: /media/depth_gif.gif
 ---
 
